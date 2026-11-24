@@ -1,0 +1,64 @@
+<section class="section-card conf-section" aria-labelledby="conference-title">
+  <div class="section-body">
+    <div class="conf-header">
+      <div class="section-icon" aria-hidden="true">&#128197;</div>
+      <div>
+        <h2 id="conference-title">Liste des conf&eacute;rences &agrave; venir</h2>
+        <p class="hint">Cliquez sur une conf&eacute;rence pour afficher ses d&eacute;tails.</p>
+      </div>
+    </div>
+
+    <label class="search-label" for="conference-search">Rechercher une conf&eacute;rence</label>
+    <input
+      id="conference-search"
+      class="search"
+      type="search"
+      placeholder="Taper le titre de la conf&eacute;rence"
+      [(ngModel)]="searchTerm"
+    />
+
+    @if (filteredConferences.length === 0) {
+      <p class="empty" role="status">
+        {{ !hasUpcomingConferences
+          ? 'Aucune conf&eacute;rence &agrave; venir n\'est enregistr&eacute;e pour le moment.'
+          : 'Aucune conf&eacute;rence ne correspond &agrave; votre recherche.' }}
+      </p>
+    } @else {
+      <div class="grid">
+        @for (conference of filteredConferences; track conference.id) {
+          <article
+            class="conf-card"
+            [class.selected]="selectedConferenceId === conference.id"
+            (click)="toggleDetails(conference)"
+            (keydown.enter)="toggleDetails(conference)"
+            (keydown.space)="toggleDetails(conference); $event.preventDefault()"
+            tabindex="0"
+            role="button"
+            [attr.aria-expanded]="selectedConferenceId === conference.id"
+          >
+            <h3>{{ conference.title | conferenceUppercase }}</h3>
+            <p><strong>Date :</strong> {{ conference.date | conferenceDate }}</p>
+            <p><strong>Lieu :</strong> {{ conference.place }}</p>
+            <p><strong>Places restantes :</strong> {{ getRemainingPlaces(conference) }}</p>
+            <button
+              type="button"
+              class="btn"
+              [class.btn-available]="getRegistrationClass(conference) === 'btn-available'"
+              [class.btn-low]="getRegistrationClass(conference) === 'btn-low'"
+              [class.btn-full]="getRegistrationClass(conference) === 'btn-full'"
+              [disabled]="getRemainingPlaces(conference) === 0"
+              (click)="$event.stopPropagation(); register(conference)"
+            >
+              {{ getRemainingPlaces(conference) === 0 ? 'Complet' : 'S\'inscrire' }}
+            </button>
+          </article>
+        }
+      </div>
+    }
+
+    <app-conference-details
+      [conference]="selectedConference"
+      (registrationRequested)="register($event)"
+    ></app-conference-details>
+  </div>
+</section>

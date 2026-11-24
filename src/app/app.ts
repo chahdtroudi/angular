@@ -6,10 +6,11 @@ import { Profile } from './components/profile/profile';
 import { Footer } from './components/footer/footer';
 import { Friendslist } from './components/friendslist/friendslist';
 import { Navbar } from './components/navbar/navbar';
+import { ConferenceList } from './components/conference-list/conference-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,Header,Notif,Profile,Footer,Friendslist,Navbar],
+  imports: [RouterOutlet,Header,Notif,Profile,Footer,Friendslist,Navbar,ConferenceList],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

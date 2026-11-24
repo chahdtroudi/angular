@@ -1,0 +1,30 @@
+@if (conference(); as selected) {
+  <section class="details-card" aria-labelledby="details-title">
+    <div class="details-heading">
+      <span class="details-icon" aria-hidden="true">&#127908;</span>
+      <div>
+        <h2 id="details-title">D&eacute;tail de la conf&eacute;rence</h2>
+        <p class="selection-label">Conf&eacute;rence s&eacute;lectionn&eacute;e depuis la liste.</p>
+      </div>
+    </div>
+
+    <div class="details-content">
+      <p><strong>Titre :</strong> {{ selected.title }}</p>
+      <p><strong>Description :</strong> {{ selected.description }}</p>
+      <p><strong>Lieu :</strong> {{ selected.place }}</p>
+      <p><strong>Date :</strong> {{ formatDate(selected.date) }}</p>
+      <p><strong>Places disponibles :</strong> {{ remainingPlaces(selected) }}</p>
+
+      <button
+        type="button"
+        class="btn btn-details"
+        [disabled]="remainingPlaces(selected) === 0"
+        (click)="requestRegistration(selected)"
+      >
+        {{ remainingPlaces(selected) === 0 ? 'Complet' : 'S\'inscrire' }}
+      </button>
+    </div>
+  </section>
+} @else {
+  <p class="details-empty" role="status">S&eacute;lectionnez une conf&eacute;rence pour afficher ses d&eacute;tails.</p>
+}
