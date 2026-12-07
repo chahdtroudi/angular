@@ -1,18 +1,19 @@
-import { Component } from '@angular/core';
+﻿import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  links=[
-    {name:'Accueil',url:'#'},
-    {name:'Profil',url:'#profil'},
-    {name:'Conférences',url:'#conference-list'},
-    {name:'Détail',url:'#conference'},
-    {name:'Amis',url:'#amis'},
-    {name:'Notifications',url:'#notifications'}
-  ]
+  readonly links = [
+    { name: 'Conférences', url: '/conferences' },
+    { name: 'Profil', url: '/profile' },
+    { name: 'Amis', url: '/friends' },
+    { name: 'Notifications', url: '/notifications' },
+    { name: 'Communication', url: '/communication' },
+    { name: 'Administration', url: '/admin' },
+  ];
 }

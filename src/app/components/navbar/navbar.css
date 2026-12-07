@@ -18,3 +18,8 @@
 .navbar a:hover {
   background: #eaf2fb;
 }
+
+.navbar a.active {
+  background: #eaf2fb;
+  color: #0f766e;
+}

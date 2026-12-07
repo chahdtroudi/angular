@@ -1,5 +1,5 @@
 <nav class="navbar">
 @for( item of links; track item.name) {
-  <a>{{item.name}}</a>
+  <a [routerLink]="item.url" routerLinkActive="active">{{item.name}}</a>
 }
 </nav>
