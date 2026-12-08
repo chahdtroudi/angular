@@ -1,14 +1,15 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-conference-details',
+  imports: [RouterLink],
   templateUrl: './conference-details.html',
   styleUrl: './conference-details.css',
 })
 export class ConferenceDetails {
   readonly conference = input<Conference | null>(null);
-  readonly registrationRequested = output<Conference>();
 
   formatDate(date: Date): string {
     const year = date.getFullYear();
@@ -28,9 +29,4 @@ export class ConferenceDetails {
     return 'btn-available';
   }
 
-  requestRegistration(conference: Conference): void {
-    if (this.remainingPlaces(conference) > 0) {
-      this.registrationRequested.emit(conference);
-    }
-  }
 }

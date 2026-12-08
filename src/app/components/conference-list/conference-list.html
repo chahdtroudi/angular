@@ -36,7 +36,11 @@
             role="button"
             [attr.aria-expanded]="selectedConferenceId === conference.id"
           >
-            <h3>{{ conference.title | conferenceUppercase }}</h3>
+            <h3>
+              <a [routerLink]="['/conferences', conference.id]" (click)="$event.stopPropagation()">
+                {{ conference.title | conferenceUppercase }}
+              </a>
+            </h3>
             <p><strong>Date :</strong> {{ conference.date | conferenceDate }}</p>
             <p><strong>Lieu :</strong> {{ conference.place }}</p>
             <p><strong>Places restantes :</strong> {{ getRemainingPlaces(conference) }}</p>
@@ -47,7 +51,8 @@
               [class.btn-low]="getRegistrationClass(conference) === 'btn-low'"
               [class.btn-full]="getRegistrationClass(conference) === 'btn-full'"
               [disabled]="getRemainingPlaces(conference) === 0"
-              (click)="$event.stopPropagation(); register(conference)"
+              (click)="$event.stopPropagation()"
+              [routerLink]="['/conferences', conference.id, 'inscription']"
             >
               {{ getRemainingPlaces(conference) === 0 ? 'Complet' : 'S\'inscrire' }}
             </button>
@@ -58,7 +63,6 @@
 
     <app-conference-details
       [conference]="selectedConference"
-      (registrationRequested)="register($event)"
     ></app-conference-details>
   </div>
 </section>

@@ -19,7 +19,7 @@
         type="button"
         class="btn btn-details"
         [disabled]="remainingPlaces(selected) === 0"
-        (click)="requestRegistration(selected)"
+        [routerLink]="['/conferences', selected.id, 'inscription']"
       >
         {{ remainingPlaces(selected) === 0 ? 'Complet' : 'S\'inscrire' }}
       </button>
